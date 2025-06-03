@@ -1,7 +1,18 @@
 <script lang="ts">
-	import '../app.css';
+  import '../app.css';
 
-	let { children } = $props();
+  import { Toaster } from '$lib/components/ui/sonner/index.js';
+  import Header from '$lib/components/features/layout/header.svelte';
+  import Footer from '$lib/components/features/layout/footer.svelte';
+
+  let { children } = $props();
 </script>
 
-{@render children()}
+<Toaster />
+
+<section class="flex min-h-screen flex-col justify-between bg-gradient-to-b from-pink-50 to-white">
+  <Header />
+  {@render children()}
+
+  <Footer />
+</section>
