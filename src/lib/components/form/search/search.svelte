@@ -11,7 +11,7 @@
 </script>
 
 <form
-  class="mb-8 flex flex-col items-center justify-center"
+  class="mx-auto mb-8 flex max-w-5xl flex-col items-center justify-center"
   method="GET"
   {action}
   aria-label="Form pencarian MUA"

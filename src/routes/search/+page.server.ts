@@ -1,7 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { supabase } from '$lib/server/database/db';
 
-export const load: PageServerLoad = async ({ url }) => {
+export const load: PageServerLoad = async ({ url, locals: { supabase, session } }) => {
   // Get search params from URL
   const keyword = url.searchParams.get('keyword') ?? '';
   const city = url.searchParams.get('city') ?? '';
@@ -30,6 +29,7 @@ export const load: PageServerLoad = async ({ url }) => {
     searched: Boolean(keyword || city || service),
     keyword,
     city,
-    service
+    service,
+    session
   };
 };

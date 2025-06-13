@@ -6,6 +6,9 @@
     DropdownMenuContent,
     DropdownMenuItem
   } from '$lib/components/ui/dropdown-menu';
+  import Logout from '$lib/components/forms/logout/logout.svelte';
+  export let isLoggedIn: boolean = false;
+
   let isMenuOpen = false;
 </script>
 
@@ -19,19 +22,22 @@
   </a>
   <!-- Desktop Navigation -->
   <nav class="hidden items-center gap-2 sm:flex md:gap-4">
-    <a
-      href="#register"
-      class="rounded-lg px-3 py-2 font-medium text-gray-700 transition hover:bg-pink-50 hover:text-pink-600 focus:ring-2 focus:ring-pink-300 focus:outline-none"
-      >Daftar MUA</a
-    >
-    <Button
-      as="a"
-      href="/login"
-      variant="outline"
-      class="ml-2 border-pink-600 text-pink-600 hover:border-pink-700 hover:bg-pink-50 focus:ring-2 focus:ring-pink-300"
-    >
-      Masuk
-    </Button>
+    {#if isLoggedIn}
+      <Logout />
+    {:else}
+      <a
+        href="/mua/register"
+        class="rounded-lg px-3 py-2 font-medium text-gray-700 transition hover:bg-pink-50 hover:text-pink-600 focus:ring-2 focus:ring-pink-300 focus:outline-none"
+        >Daftar MUA</a
+      >
+      <Button
+        href="/login"
+        variant="outline"
+        class="ml-2 border-pink-600 text-pink-600 hover:border-pink-700 hover:bg-pink-50 focus:ring-2 focus:ring-pink-300"
+      >
+        Masuk
+      </Button>
+    {/if}
   </nav>
   <!-- Mobile Navigation -->
   <div class="flex items-center sm:hidden">
@@ -66,9 +72,19 @@
           href="#register"
           class="font-medium text-gray-700 hover:text-pink-600">Daftar MUA</DropdownMenuItem
         >
-        <DropdownMenuItem as="a" href="/login" class="font-medium text-pink-600 hover:text-pink-700"
-          >Masuk</DropdownMenuItem
-        >
+        {#if isLoggedIn}
+          <DropdownMenuItem
+            as="button"
+            class="font-medium text-pink-600 hover:text-pink-700"
+            on:click={handleLogout}>Logout</DropdownMenuItem
+          >
+        {:else}
+          <DropdownMenuItem
+            as="a"
+            href="/login"
+            class="font-medium text-pink-600 hover:text-pink-700">Masuk</DropdownMenuItem
+          >
+        {/if}
       </DropdownMenuContent>
     </DropdownMenu>
   </div>
