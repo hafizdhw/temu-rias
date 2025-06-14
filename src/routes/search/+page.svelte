@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageProps } from './$types';
   import MuaCard from '$lib/components/common/mua-card.svelte';
-  import Search from '$lib/components/form/search/search.svelte';
+  import Search from '$lib/components/forms/search/search.svelte';
 
   let { data }: PageProps = $props();
   let keyword = data.keyword ?? '';

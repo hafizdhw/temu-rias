@@ -3,20 +3,27 @@
   import * as Dialog from '$lib/components/ui/dialog';
   import { onMount } from 'svelte';
 
+  import type { Database } from '$lib/server/database/schema';
+
+  type MuaType = Database['public']['Tables']['muas']['Row'];
+
   let modalOpen = $state(false);
 
   let {
     open,
-    initialPortfolio = [],
-    portfolio = []
+    onopenchange,
+    mua
+  }: {
+    open: boolean;
+    onopenchange?: (open: boolean) => void;
+    mua: MuaType;
   } = $props();
 
-  onMount(() => {
-    portfolio = initialPortfolio.length ? [...initialPortfolio] : [''];
+  let portfolio = mua.portfolio ?? [];
+
+  $effect(() => {
     modalOpen = open;
   });
-
-  // Tidak ada sinkronisasi reaktif antara open dan modalOpen, rely on bind:open dari parent.
 
   function addPortfolioUrl() {
     portfolio = [...portfolio, ''];
@@ -24,10 +31,11 @@
 
   function close() {
     modalOpen = false;
+    onopenchange?.(false);
   }
 </script>
 
-<Dialog.Root bind:open={modalOpen}>
+<Dialog.Root bind:open={modalOpen} onclose={() => onopenchange?.(false)}>
   <Dialog.Overlay class="fixed inset-0 bg-black/50" />
   <Dialog.Content
     class="fixed top-1/2 left-1/2 max-h-[90vh] w-[90vw] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-md bg-white p-6 shadow-lg focus:outline-none"

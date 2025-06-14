@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Search from '$lib/components/form/search/search.svelte';
+  import Search from '$lib/components/forms/search/search.svelte';
 </script>
 
 <main

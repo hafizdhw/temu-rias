@@ -1,31 +1,31 @@
 <script lang="ts">
   import { Button } from '$lib/components/ui/button';
   import * as Dialog from '$lib/components/ui/dialog';
-  import { onMount } from 'svelte';
+
+  import type { Database } from '$lib/server/database/schema';
+
+  type MuaType = Database['public']['Tables']['muas']['Row'];
 
   let modalOpen = $state(false);
 
   let {
     open,
-    initialServices = [],
-    initialPrice = null,
-    initialMainServices = [],
-    initialServicesList = '',
-    services = [],
-    price = null,
-    mainServices = [],
-    servicesList = ''
+    onopenchange,
+    mua
+  }: {
+    open: boolean;
+    onopenchange?: (open: boolean) => void;
+    mua: MuaType;
   } = $props();
 
-  onMount(() => {
-    services = initialServices.length ? [...initialServices] : [''];
-    price = initialPrice;
-    mainServices = initialMainServices.length ? [...initialMainServices] : [''];
-    servicesList = initialServicesList;
+  let services = mua.services ?? [];
+  let price = mua.price ?? null;
+  let mainServices = mua.main_services ?? [];
+  let servicesList = mua.services_list ?? '';
+
+  $effect(() => {
     modalOpen = open;
   });
-
-  // Tidak ada sinkronisasi reaktif antara open dan modalOpen, rely on bind:open dari parent.
 
   function addService() {
     services = [...services, ''];
@@ -35,10 +35,11 @@
   }
   function close() {
     modalOpen = false;
+    onopenchange?.(false);
   }
 </script>
 
-<Dialog.Root bind:open={modalOpen}>
+<Dialog.Root bind:open={modalOpen} onclose={() => onopenchange?.(false)}>
   <Dialog.Overlay class="fixed inset-0 bg-black/50" />
   <Dialog.Content
     class="fixed top-1/2 left-1/2 max-h-[90vh] w-[90vw] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-md bg-white p-6 shadow-lg focus:outline-none"
