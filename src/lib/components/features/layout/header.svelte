@@ -10,6 +10,11 @@
   export let isLoggedIn: boolean = false;
 
   let isMenuOpen = false;
+
+  function handleLogout() {
+    // Redirect to /logout route to handle logout
+    window.location.href = '/logout';
+  }
 </script>
 
 <header class="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:py-6">
@@ -20,9 +25,16 @@
     <img src="/logo.svg" alt="Logo TemuRias" class="hidden h-8 w-8 sm:block" />
     <span class="text-2xl font-extrabold tracking-tight text-pink-600">TemuRias</span>
   </a>
+
   <!-- Desktop Navigation -->
   <nav class="hidden items-center gap-2 sm:flex md:gap-4">
     {#if isLoggedIn}
+      <a
+        href="/mua/my-profile"
+        class="rounded-lg px-3 py-2 font-medium text-pink-600 transition hover:bg-pink-50 hover:text-pink-700 focus:ring-2 focus:ring-pink-300 focus:outline-none"
+      >
+        Profil Saya
+      </a>
       <Logout />
     {:else}
       <a
@@ -76,7 +88,7 @@
           <DropdownMenuItem
             as="button"
             class="font-medium text-pink-600 hover:text-pink-700"
-            on:click={handleLogout}>Logout</DropdownMenuItem
+            onclick={handleLogout}>Logout</DropdownMenuItem
           >
         {:else}
           <DropdownMenuItem

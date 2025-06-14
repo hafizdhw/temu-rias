@@ -1,4 +1,4 @@
-import type { PageServerLoad } from '../$types';
+import type { PageServerLoad } from './$types';
 
 // SSR data fetching for featured MUAs
 export const load: PageServerLoad = async ({ locals: { supabase, session } }) => {
