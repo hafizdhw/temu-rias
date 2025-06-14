@@ -20,7 +20,11 @@
   }
 </script>
 
-<Dialog.Root bind:open onclose={() => onopenchange?.(false)}>
+<Dialog.Root bind:open onOpenChange={(open: boolean) => {
+  if (!open) {
+    onopenchange?.(false);
+  }
+}}>
   <Dialog.Overlay class="fixed inset-0 bg-black/50" />
   <Dialog.Content
     class="fixed top-1/2 left-1/2 max-h-[90vh] w-[90vw] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-md bg-white p-6 shadow-lg focus:outline-none"

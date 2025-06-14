@@ -39,7 +39,14 @@
   }
 </script>
 
-<Dialog.Root bind:open={modalOpen} onclose={() => onopenchange?.(false)}>
+<Dialog.Root
+  bind:open={modalOpen}
+  onOpenChange={(open: boolean) => {
+    if (!open) {
+      onopenchange?.(false);
+    }
+  }}
+>
   <Dialog.Overlay class="fixed inset-0 bg-black/50" />
   <Dialog.Content
     class="fixed top-1/2 left-1/2 max-h-[90vh] w-[90vw] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-md bg-white p-6 shadow-lg focus:outline-none"
@@ -56,12 +63,7 @@
             bind:value={services[i]}
           />
         {/each}
-        <Button
-          type="button"
-          variant="outline"
-          onclick={addService}
-          class="mb-4"
-        >
+        <Button type="button" variant="outline" onclick={addService} class="mb-4">
           Tambah Layanan
         </Button>
       </div>
@@ -86,12 +88,7 @@
             bind:value={mainServices[i]}
           />
         {/each}
-        <Button
-          type="button"
-          variant="outline"
-          onclick={addMainService}
-          class="mb-4"
-        >
+        <Button type="button" variant="outline" onclick={addMainService} class="mb-4">
           Tambah Layanan Utama
         </Button>
       </div>
