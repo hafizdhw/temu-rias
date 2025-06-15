@@ -22,6 +22,7 @@ create table if not exists muas (
   id serial primary key,
   -- user_id is now nullable to allow seed data without user linkage
   user_id uuid references auth.users(id) on delete cascade,
+  owner_name text not null,
   name text not null,
   city text not null,
   services text[] not null,

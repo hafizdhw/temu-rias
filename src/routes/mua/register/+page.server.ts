@@ -5,6 +5,7 @@ export const actions = {
   default: async ({ request, locals: { supabase } }) => {
     const data = await request.formData();
     const name = (data.get('name') ?? '').toString().trim();
+    const ownerName = (data.get('ownerName') ?? '').toString().trim();
     const email = (data.get('email') ?? '').toString().trim().toLowerCase();
     const password = (data.get('password') ?? '').toString();
     const confirmPassword = (data.get('confirmPassword') ?? '').toString();
@@ -13,6 +14,9 @@ export const actions = {
     const errors: Record<string, string> = {};
 
     // Validation
+    if (!ownerName) {
+      errors.ownerName = 'Nama pemilik wajib diisi';
+    }
     if (!name) {
       errors.name = 'Nama wajib diisi';
     }
@@ -49,6 +53,7 @@ export const actions = {
       return fail(400, {
         errors,
         name,
+        ownerName,
         email
       });
     }
@@ -60,6 +65,7 @@ export const actions = {
         {
           user_id: userData.user?.id,
           name,
+          owner_name: ownerName,
           city: '',
           services: [],
           portfolio: []
@@ -70,6 +76,7 @@ export const actions = {
         return fail(500, {
           error: 'Gagal membuat profil MUA. Silakan coba lagi.',
           name,
+          ownerName,
           email
         });
       }
@@ -77,6 +84,7 @@ export const actions = {
       return fail(500, {
         error: 'Gagal mendaftar. Silakan coba lagi.',
         name,
+        ownerName,
         email
       });
     }

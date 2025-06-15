@@ -15,6 +15,7 @@
 
   // Local state for input binding only (no client validation)
   let name = form?.name ?? '';
+  let ownerName = form?.ownerName ?? '';
   let email = form?.email ?? '';
   let password = '';
   let confirmPassword = '';
@@ -75,12 +76,29 @@
       </Alert.Root>
     {/if}
     <div class="flex flex-col gap-1">
-      <label for="name" class="mb-1 block text-base font-semibold text-gray-800">Nama Lengkap</label
+      <label for="ownerName" class="mb-1 block text-base font-semibold text-gray-800"
+        >Nama Pemilik MUA</label
       >
+      <Input
+        id="ownerName"
+        name="ownerName"
+        placeholder="Masukkan nama pemilik MUA Anda"
+        bind:value={ownerName}
+        aria-invalid={!!form?.errors?.ownerName}
+        aria-describedby="ownerName-error"
+        required
+        class="h-12 rounded-lg border border-gray-300 px-4 text-base transition focus:border-pink-500 focus:ring-2 focus:ring-pink-200"
+      />
+      {#if form?.errors?.ownerName}
+        <span id="ownerName-error" class="mt-1 text-xs text-red-500">{form.errors.ownerName}</span>
+      {/if}
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="name" class="mb-1 block text-base font-semibold text-gray-800">Nama MUA</label>
       <Input
         id="name"
         name="name"
-        placeholder="Masukkan nama lengkap"
+        placeholder="Masukkan nama MUA Anda"
         bind:value={name}
         aria-invalid={!!form?.errors?.name}
         aria-describedby="name-error"

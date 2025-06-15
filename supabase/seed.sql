@@ -73,11 +73,12 @@ INSERT INTO "auth"."users" (
   'false'
 );
 
--- Seed data for muas table (adjusted for new schema, now with avatar, overall_rating, total_reviews, and registration_status)
+-- Seed data for muas table (adjusted for new schema, now with avatar, overall_rating, total_reviews, registration_status, and owner_name)
 -- Now includes user_id with admin id '4f5f1da0-b31a-415a-bdb9-254e20059180'
 insert into muas (
   user_id,
   name, 
+  owner_name,
   city, 
   services, 
   bio, 
@@ -101,6 +102,7 @@ values
   (
     '4f5f1da0-b31a-415a-bdb9-254e20059180',
     'Ayu Makeup',
+    'Ayu',
     'Jakarta',
     ARRAY['Wedding', 'Party'],
     'MUA profesional dengan pengalaman 5+ tahun. Spesialis wedding & party.',
@@ -126,6 +128,7 @@ values
   (
     '4f5f1da0-b31a-415a-bdb9-254e20059180',
     'Rias Cantik',
+    'Rina',
     'Bandung',
     ARRAY['Graduation', 'Daily'],
     'Riasan natural & flawless untuk segala acara.',
@@ -150,6 +153,7 @@ values
   (
     '4f5f1da0-b31a-415a-bdb9-254e20059180',
     'Glam by Sari',
+    'Sari',
     'Surabaya',
     ARRAY['Photoshoot', 'Engagement', 'Wedding'],
     'Makeup artist Surabaya, glam & bold look.',
@@ -174,6 +178,7 @@ values
   (
     '4f5f1da0-b31a-415a-bdb9-254e20059180',
     'Beauty by Nia',
+    'Nia',
     'Yogyakarta',
     ARRAY['Party', 'Graduation'],
     'Makeup artist Yogyakarta, spesialis party & graduation look.',
@@ -198,6 +203,7 @@ values
   (
     '4f5f1da0-b31a-415a-bdb9-254e20059180',
     'Dewi Rias',
+    'Dewi',
     'Semarang',
     ARRAY['Wedding', 'Engagement'],
     'Rias pengantin tradisional & modern, pengalaman 10 tahun.',
@@ -222,6 +228,7 @@ values
   (
     '4f5f1da0-b31a-415a-bdb9-254e20059180',
     'Makeup by Lala',
+    'Lala',
     'Medan',
     ARRAY['Daily', 'Party'],
     'Makeup natural & bold, sesuai request client.',
@@ -246,6 +253,7 @@ values
   (
     '4f5f1da0-b31a-415a-bdb9-254e20059180',
     'Rias Flawless',
+    'Gita',
     'Denpasar',
     ARRAY['Wedding', 'Photoshoot'],
     'MUA Bali, spesialis flawless & glowing look.',
@@ -270,6 +278,7 @@ values
   (
     '4f5f1da0-b31a-415a-bdb9-254e20059180',
     'Sari Makeup',
+    'Sari',
     'Jakarta',
     ARRAY['Graduation', 'Engagement'],
     'Makeup artist Jakarta, harga terjangkau, hasil maksimal.',
@@ -294,6 +303,7 @@ values
   (
     '4f5f1da0-b31a-415a-bdb9-254e20059180',
     'Gita Artistry',
+    'Gita',
     'Bandung',
     ARRAY['Party', 'Photoshoot'],
     'Makeup artist Bandung, spesialis photoshoot & party.',
@@ -318,6 +328,7 @@ values
   (
     '4f5f1da0-b31a-415a-bdb9-254e20059180',
     'Rani Rias',
+    'Rani',
     'Surabaya',
     ARRAY['Wedding', 'Daily'],
     'MUA Surabaya, makeup tahan lama & anti luntur.',
@@ -350,4 +361,3 @@ insert into mua_reviews (mua_id, user_name, comment, rating, created_at) values
   (3, 'Dian', 'Cocok untuk photoshoot, hasilnya bagus.', 4, now() - interval '1 days'),
   (4, 'Putri', 'Makeup tahan lama, cocok untuk acara outdoor.', 5, now() - interval '6 days'),
   (4, 'Ayu', 'Rias pengantin sangat memuaskan.', 5, now() - interval '4 days');
-
