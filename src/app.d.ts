@@ -1,5 +1,6 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 
+import type { UserRole } from '$lib/models/users';
 import type { Database } from '$lib/server/database/schema';
 import type { Session, SupabaseClient, User } from '@supabase/supabase-js';
 
@@ -13,6 +14,7 @@ declare global {
       safeGetSession: () => Promise<{ session: Session | null; user: User | null }>;
       session: Session | null;
       user: User | null;
+      role: UserRole;
     }
     interface PageData {
       session: Session | null;

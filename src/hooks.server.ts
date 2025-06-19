@@ -1,4 +1,5 @@
 import type { Database } from '$lib/server/database/schema';
+import { isAdminOwner } from '$lib/utils/admin';
 import { createServerClient } from '@supabase/ssr';
 import { type Handle, redirect } from '@sveltejs/kit';
 import { sequence } from '@sveltejs/kit/hooks';
@@ -70,6 +71,24 @@ const supabase: Handle = async ({ event, resolve }) => {
 
 const authGuard: Handle = async ({ event, resolve }) => {
   const { session, user } = await event.locals.safeGetSession();
+  const isAdmin = isAdminOwner(session);
+  if (isAdmin) {
+    event.locals.role = 'admin';
+  } else if (user?.id) {
+    const { data: mua } = await event.locals.supabase
+      .from('muas')
+      .select('id')
+      .eq('user_id', user?.id)
+      .single();
+    if (mua) {
+      event.locals.role = 'mua';
+    } else {
+      event.locals.role = 'user';
+    }
+  } else {
+    event.locals.role = null;
+  }
+
   event.locals.session = session;
   event.locals.user = user;
 

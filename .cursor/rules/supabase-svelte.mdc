@@ -1,3 +1,8 @@
+---
+description: 
+globs: src/routes/**/*.ts
+alwaysApply: false
+---
 ## AI Rule: Supabase in SvelteKit
 
 This document outlines best practices for querying Supabase in **SvelteKit** projects using **TypeScript** and **Svelte 5**. Follow these conventions for maintainable, secure, and idiomatic data access.

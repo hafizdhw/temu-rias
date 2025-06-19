@@ -7,8 +7,9 @@
     DropdownMenuItem
   } from '$lib/components/ui/dropdown-menu';
   import Logout from '$lib/components/forms/logout/logout.svelte';
-  export let isLoggedIn: boolean = false;
+  import type { UserRole } from '$lib/models/users';
 
+  let { isLoggedIn, role }: { isLoggedIn: boolean; role: UserRole } = $props();
   let isMenuOpen = false;
 
   function handleLogout() {
@@ -29,12 +30,14 @@
   <!-- Desktop Navigation -->
   <nav class="hidden items-center gap-2 sm:flex md:gap-4">
     {#if isLoggedIn}
-      <a
-        href="/mua/my-profile"
-        class="rounded-lg px-3 py-2 font-medium text-pink-600 transition hover:bg-pink-50 hover:text-pink-700 focus:ring-2 focus:ring-pink-300 focus:outline-none"
-      >
-        Profil Saya
-      </a>
+      {#if role === 'mua' || role === 'admin'}
+        <a
+          href="/mua/my-profile"
+          class="rounded-lg px-3 py-2 font-medium text-pink-600 transition hover:bg-pink-50 hover:text-pink-700 focus:ring-2 focus:ring-pink-300 focus:outline-none"
+        >
+          Profil Saya
+        </a>
+      {/if}
       <Logout />
     {:else}
       <a

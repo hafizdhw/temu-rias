@@ -45,46 +45,31 @@ export type Database = {
             referencedRelation: "muas"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "bookings_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
         ]
       }
       client_profiles: {
         Row: {
-          address: string | null
-          avatar: string | null
+          first_name: string
           id: number
+          last_name: string
           phone: string | null
           user_id: string
         }
         Insert: {
-          address?: string | null
-          avatar?: string | null
+          first_name: string
           id?: number
+          last_name: string
           phone?: string | null
           user_id: string
         }
         Update: {
-          address?: string | null
-          avatar?: string | null
+          first_name?: string
           id?: number
+          last_name?: string
           phone?: string | null
           user_id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "client_profiles_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: true
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       mua_reviews: {
         Row: {
@@ -93,7 +78,7 @@ export type Database = {
           id: number
           mua_id: number
           rating: number
-          user_name: string
+          user_id: string
         }
         Insert: {
           comment: string
@@ -101,7 +86,7 @@ export type Database = {
           id?: number
           mua_id: number
           rating: number
-          user_name: string
+          user_id: string
         }
         Update: {
           comment?: string
@@ -109,7 +94,7 @@ export type Database = {
           id?: number
           mua_id?: number
           rating?: number
-          user_name?: string
+          user_id?: string
         }
         Relationships: [
           {
@@ -135,8 +120,10 @@ export type Database = {
           name: string
           other_socials: Json | null
           overall_rating: number | null
+          owner_name: string
           portfolio: string[]
           price: number | null
+          registration_status: Database["public"]["Enums"]["registration_status"]
           services: string[]
           services_list: Json | null
           tiktok: string | null
@@ -158,8 +145,10 @@ export type Database = {
           name: string
           other_socials?: Json | null
           overall_rating?: number | null
+          owner_name: string
           portfolio?: string[]
           price?: number | null
+          registration_status?: Database["public"]["Enums"]["registration_status"]
           services: string[]
           services_list?: Json | null
           tiktok?: string | null
@@ -181,8 +170,10 @@ export type Database = {
           name?: string
           other_socials?: Json | null
           overall_rating?: number | null
+          owner_name?: string
           portfolio?: string[]
           price?: number | null
+          registration_status?: Database["public"]["Enums"]["registration_status"]
           services?: string[]
           services_list?: Json | null
           tiktok?: string | null
@@ -190,41 +181,6 @@ export type Database = {
           user_id?: string | null
           verified?: boolean | null
           whatsapp?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "muas_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: true
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      users: {
-        Row: {
-          created_at: string
-          email: string
-          id: string
-          name: string
-          password: string
-          role: string
-        }
-        Insert: {
-          created_at?: string
-          email: string
-          id?: string
-          name: string
-          password: string
-          role: string
-        }
-        Update: {
-          created_at?: string
-          email?: string
-          id?: string
-          name?: string
-          password?: string
-          role?: string
         }
         Relationships: []
       }
@@ -237,6 +193,7 @@ export type Database = {
     }
     Enums: {
       booking_status: "pending" | "confirmed" | "completed" | "cancelled"
+      registration_status: "complete" | "incomplete"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -353,6 +310,7 @@ export const Constants = {
   public: {
     Enums: {
       booking_status: ["pending", "confirmed", "completed", "cancelled"],
+      registration_status: ["complete", "incomplete"],
     },
   },
 } as const

@@ -1,6 +1,11 @@
+---
+description: 
+globs: *.svelte
+alwaysApply: false
+---
 ## AI Rule: Lucide Icons in SvelteKit
 
-This section outlines best practices for using [Lucide icons](https://lucide.dev/icons/) in SvelteKit projects, specifically with the `@lucide/svelte` package.
+This section outlines best practices for using [Lucide icons](mdc:https:/lucide.dev/icons) in SvelteKit projects, specifically with the `@lucide/svelte` package.
 
 ---
 
@@ -65,7 +70,7 @@ This section outlines best practices for using [Lucide icons](https://lucide.dev
 
 ### 📚 References
 
-- [Lucide Svelte Documentation](https://lucide.dev/guide/svelte)
-- [Lucide Icon List](https://lucide.dev/icons/)
-- [SvelteKit Documentation](https://kit.svelte.dev/docs)
+- [Lucide Svelte Documentation](mdc:https:/lucide.dev/guide/svelte)
+- [Lucide Icon List](mdc:https:/lucide.dev/icons)
+- [SvelteKit Documentation](mdc:https:/kit.svelte.dev/docs)
 

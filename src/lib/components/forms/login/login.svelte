@@ -135,7 +135,11 @@
     </Button>
     <div class="mt-2 text-center text-sm text-gray-600">
       Belum punya akun?
-      <a href="/mua/register" class="text-pink-700 hover:underline">Daftar sebagai MUA</a>
+      <div class="flex flex-col gap-1 items-center mt-2">
+        <a href="/register" class="text-pink-700 hover:underline">Daftar sebagai Pengguna</a>
+        <span class="text-xs text-gray-400">atau</span>
+        <a href="/mua/register" class="text-pink-700 hover:underline">Daftar sebagai MUA</a>
+      </div>
     </div>
     <!-- Hidden real submit for progressive enhancement and server POST -->
     <button id="real-submit" type="submit" class="hidden" tabindex="-1" aria-hidden="true"></button>

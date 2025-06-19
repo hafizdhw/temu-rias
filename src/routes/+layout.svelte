@@ -6,13 +6,13 @@
   import Footer from '$lib/components/features/layout/footer.svelte';
 
   let { data, children } = $props();
-  let { session } = $derived(data);
+  let { session, role } = $derived(data);
 </script>
 
 <Toaster />
 
 <section class="flex min-h-screen flex-col justify-between bg-gradient-to-b from-pink-50 to-white">
-  <Header isLoggedIn={!!session} />
+  <Header isLoggedIn={!!session} role={role} />
   {@render children()}
 
   <Footer />

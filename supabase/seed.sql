@@ -73,6 +73,9 @@ INSERT INTO "auth"."users" (
   'false'
 );
 
+insert into client_profiles (user_id, first_name, last_name, phone) values
+  ('4f5f1da0-b31a-415a-bdb9-254e20059180', 'Admin', 'Admin', '081234567890');
+
 -- Seed data for muas table (adjusted for new schema, now with avatar, overall_rating, total_reviews, registration_status, and owner_name)
 -- Now includes user_id with admin id '4f5f1da0-b31a-415a-bdb9-254e20059180'
 insert into muas (
@@ -351,13 +354,13 @@ values
     'complete'
   );
 
-insert into mua_reviews (mua_id, user_name, comment, rating, created_at) values
-  (1, 'Dewi', 'Makeupnya bagus banget, tahan lama!', 5, now() - interval '10 days'),
-  (1, 'Sari', 'Suka banget sama hasilnya, recommended.', 5, now() - interval '7 days'),
-  (1, 'Lina', 'Pelayanan ramah, hasil memuaskan.', 4, now() - interval '3 days'),
-  (2, 'Rina', 'Makeup natural, cocok untuk wisuda.', 5, now() - interval '8 days'),
-  (2, 'Tina', 'Hasil flawless, harga terjangkau.', 4, now() - interval '2 days'),
-  (3, 'Maya', 'Makeup party-nya keren, suka banget!', 5, now() - interval '5 days'),
-  (3, 'Dian', 'Cocok untuk photoshoot, hasilnya bagus.', 4, now() - interval '1 days'),
-  (4, 'Putri', 'Makeup tahan lama, cocok untuk acara outdoor.', 5, now() - interval '6 days'),
-  (4, 'Ayu', 'Rias pengantin sangat memuaskan.', 5, now() - interval '4 days');
+insert into mua_reviews (mua_id, user_id, comment, rating, created_at) values
+  (1, '4f5f1da0-b31a-415a-bdb9-254e20059180', 'Makeupnya bagus banget, tahan lama!', 5, now() - interval '10 days'),
+  (1, '4f5f1da0-b31a-415a-bdb9-254e20059180', 'Suka banget sama hasilnya, recommended.', 5, now() - interval '7 days'),
+  (1, '4f5f1da0-b31a-415a-bdb9-254e20059180', 'Pelayanan ramah, hasil memuaskan.', 4, now() - interval '3 days'),
+  (2, '4f5f1da0-b31a-415a-bdb9-254e20059180', 'Makeup natural, cocok untuk wisuda.', 5, now() - interval '8 days'),
+  (2, '4f5f1da0-b31a-415a-bdb9-254e20059180', 'Hasil flawless, harga terjangkau.', 4, now() - interval '2 days'),
+  (3, '4f5f1da0-b31a-415a-bdb9-254e20059180', 'Makeup party-nya keren, suka banget!', 5, now() - interval '5 days'),
+  (3, '4f5f1da0-b31a-415a-bdb9-254e20059180', 'Cocok untuk photoshoot, hasilnya bagus.', 4, now() - interval '1 days'),
+  (4, '4f5f1da0-b31a-415a-bdb9-254e20059180', 'Makeup tahan lama, cocok untuk acara outdoor.', 5, now() - interval '6 days'),
+  (4, '4f5f1da0-b31a-415a-bdb9-254e20059180', 'Rias pengantin sangat memuaskan.', 5, now() - interval '4 days');

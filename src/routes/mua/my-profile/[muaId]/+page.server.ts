@@ -1,20 +1,19 @@
 import type { PageServerLoad, Actions } from './$types';
 import { fail } from '@sveltejs/kit';
+import type { Database } from '$lib/server/database/schema';
 
-interface Review {
-  user: string;
-  comment: string;
-  rating: number;
-}
+type Review = Database['public']['Tables']['mua_reviews']['Row'];
 
-export const load: PageServerLoad = async ({ params, locals: { supabase, session } }) => {
+export const load: PageServerLoad = async ({ params, locals: { supabase, session, role } }) => {
   const id = Number(params.muaId);
 
   if (isNaN(id)) {
     return {
       mua: null,
       error: 'ID tidak valid.',
-      session
+      session,
+      role,
+      isOwner: false
     };
   }
 
@@ -29,23 +28,18 @@ export const load: PageServerLoad = async ({ params, locals: { supabase, session
     return {
       mua: null,
       error: 'Profil MUA tidak ditemukan.',
-      session
+      session,
+      role,
+      isOwner: false
     };
   }
 
-  // Only allow editing if the session user is the owner
-  const isOwner = session?.user?.id && mua.user_id === session.user.id;
+  const isOwner = !!session?.user?.id && mua.user_id === session.user.id;
 
   // Fetch reviews for this MUA
   const { data: reviews } = await supabase
     .from('mua_reviews')
-    .select(
-      `
-      user:user_name,
-      comment,
-      rating
-    `
-    )
+    .select('*')
     .eq('mua_id', id)
     .order('created_at', { ascending: false });
 
@@ -58,6 +52,7 @@ export const load: PageServerLoad = async ({ params, locals: { supabase, session
     },
     error: null,
     session,
+    role,
     isOwner
   };
 };
@@ -70,11 +65,7 @@ export const actions: Actions = {
     }
 
     // Check ownership
-    const { data: mua } = await supabase
-      .from('muas')
-      .select('user_id')
-      .eq('id', id)
-      .single();
+    const { data: mua } = await supabase.from('muas').select('user_id').eq('id', id).single();
 
     if (!mua || mua.user_id !== session?.user?.id) {
       return fail(403, { error: 'Anda tidak diizinkan mengedit profil ini.' });
@@ -113,11 +104,7 @@ export const actions: Actions = {
     }
 
     // Check ownership
-    const { data: mua } = await supabase
-      .from('muas')
-      .select('user_id')
-      .eq('id', id)
-      .single();
+    const { data: mua } = await supabase.from('muas').select('user_id').eq('id', id).single();
 
     if (!mua || mua.user_id !== session?.user?.id) {
       return fail(403, { error: 'Anda tidak diizinkan mengedit profil ini.' });
@@ -156,11 +143,7 @@ export const actions: Actions = {
     }
 
     // Check ownership
-    const { data: mua } = await supabase
-      .from('muas')
-      .select('user_id')
-      .eq('id', id)
-      .single();
+    const { data: mua } = await supabase.from('muas').select('user_id').eq('id', id).single();
 
     if (!mua || mua.user_id !== session?.user?.id) {
       return fail(403, { error: 'Anda tidak diizinkan mengedit profil ini.' });
@@ -170,10 +153,7 @@ export const actions: Actions = {
     const portfolio_raw = data.getAll('portfolio');
     const portfolio = portfolio_raw.map((item) => item.toString());
 
-    const { error } = await supabase
-      .from('muas')
-      .update({ portfolio })
-      .eq('id', id);
+    const { error } = await supabase.from('muas').update({ portfolio }).eq('id', id);
 
     if (error) {
       return fail(500, { error: 'Gagal memperbarui portofolio.' });
@@ -189,11 +169,7 @@ export const actions: Actions = {
     }
 
     // Check ownership
-    const { data: mua } = await supabase
-      .from('muas')
-      .select('user_id')
-      .eq('id', id)
-      .single();
+    const { data: mua } = await supabase.from('muas').select('user_id').eq('id', id).single();
 
     if (!mua || mua.user_id !== session?.user?.id) {
       return fail(403, { error: 'Anda tidak diizinkan mengedit profil ini.' });

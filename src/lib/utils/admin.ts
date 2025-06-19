@@ -10,7 +10,6 @@ const ADMIN_OWNER_IDS = [
  * @returns true if user is admin owner, false otherwise
  */
 export function isAdminOwner(session: Session | null | undefined): boolean {
-    console.log('SESSION',session)
     if (!session?.user?.id) return false;
     return ADMIN_OWNER_IDS.includes(session.user.id);
 }

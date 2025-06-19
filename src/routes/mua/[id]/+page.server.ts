@@ -1,20 +1,18 @@
 import type { PageServerLoad, Actions } from './$types';
 import { fail } from '@sveltejs/kit';
+import type { Database } from '$lib/server/database/schema';
 
-interface Review {
-  user: string;
-  comment: string;
-  rating: number;
-}
+type Review = Database['public']['Tables']['mua_reviews']['Row'];
 
-export const load: PageServerLoad = async ({ params, locals: { supabase, session } }) => {
+export const load: PageServerLoad = async ({ params, locals: { supabase, session, role } }) => {
   const id = Number(params.id);
 
   if (isNaN(id)) {
     return {
       mua: null,
       error: 'ID tidak valid.',
-      session
+      session,
+      role
     };
   }
 
@@ -29,20 +27,15 @@ export const load: PageServerLoad = async ({ params, locals: { supabase, session
     return {
       mua: null,
       error: 'MUA tidak ditemukan.',
-      session
+      session,
+      role
     };
   }
 
   // Fetch reviews for this MUA
   const { data: reviews } = await supabase
     .from('mua_reviews')
-    .select(
-      `
-      user:user_name,
-      comment,
-      rating
-    `
-    )
+    .select('*')
     .eq('mua_id', id)
     .order('created_at', { ascending: false });
 
@@ -54,128 +47,68 @@ export const load: PageServerLoad = async ({ params, locals: { supabase, session
       reviewList
     },
     error: null,
-    session
+    session,
+    role
   };
 };
 
 export const actions: Actions = {
-  updateProfile: async ({ request, params, locals: { supabase, session } }) => {
+  review: async ({ request, params, locals: { supabase, session, role } }) => {
+    if (role !== 'user') {
+      return {
+        status: 401,
+        error: 'Anda harus login sebagai user untuk memberikan ulasan.'
+      };
+    }
+
     const id = Number(params.id);
-    if (isNaN(id)) {
-      return fail(400, { error: 'ID MUA tidak valid.' });
+
+    if (!session?.user) {
+      return {
+        status: 401,
+        error: 'Anda harus login untuk memberikan ulasan.'
+      };
     }
 
     const data = await request.formData();
-    const name = (data.get('name') ?? '').toString().trim();
-    const city = (data.get('city') ?? '').toString().trim();
-    const bio = (data.get('bio') ?? '').toString().trim();
-    const whatsapp = (data.get('whatsapp') ?? '').toString().trim();
+    const rating = Number(data.get('rating'));
+    const comment = (data.get('comment') ?? '').toString().trim();
 
     const errors: Record<string, string> = {};
-    if (!name) errors.name = 'Nama wajib diisi';
-    if (!city) errors.city = 'Kota wajib diisi';
+    if (isNaN(rating) || rating < 1 || rating > 5) {
+      errors.rating = 'Rating harus antara 1 sampai 5';
+    }
+    if (!comment) {
+      errors.comment = 'Komentar wajib diisi';
+    }
 
     if (Object.keys(errors).length > 0) {
-      return fail(400, { errors });
+      return {
+        status: 400,
+        errors
+      };
     }
 
-    const { error } = await supabase
-      .from('muas')
-      .update({ name, city, bio, whatsapp })
-      .eq('id', id);
+    // Insert review into mua_reviews table
+    const { error } = await supabase.from('mua_reviews').insert([
+      {
+        mua_id: id,
+        user_id: session.user.id,
+        rating,
+        comment
+      }
+    ]);
 
     if (error) {
-      return fail(500, { error: 'Gagal memperbarui profil.' });
+      return {
+        status: 500,
+        error: 'Gagal menambahkan ulasan. Silakan coba lagi.'
+      };
     }
 
-    return { success: 'Profil berhasil diperbarui.' };
-  },
-
-  updateAbout: async ({ request, params, locals: { supabase, session } }) => {
-    const id = Number(params.id);
-    if (isNaN(id)) {
-      return fail(400, { error: 'ID MUA tidak valid.' });
-    }
-
-    const data = await request.formData();
-    const bio = (data.get('bio') ?? '').toString().trim();
-    const availability = (data.get('availability') ?? '').toString().trim();
-    const instagram = (data.get('instagram') ?? '').toString().trim();
-    const tiktok = (data.get('tiktok') ?? '').toString().trim();
-    const other_socials_raw = (data.get('other_socials') ?? '').toString().trim();
-
-    let other_socials = null;
-    try {
-      other_socials = other_socials_raw ? JSON.parse(other_socials_raw) : null;
-    } catch {
-      return fail(400, { error: 'Format other_socials tidak valid.' });
-    }
-
-    const { error } = await supabase
-      .from('muas')
-      .update({ bio, availability, instagram, tiktok, other_socials })
-      .eq('id', id);
-
-    if (error) {
-      return fail(500, { error: 'Gagal memperbarui informasi tentang.' });
-    }
-
-    return { success: 'Informasi tentang berhasil diperbarui.' };
-  },
-
-  updatePortfolio: async ({ request, params, locals: { supabase, session } }) => {
-    const id = Number(params.id);
-    if (isNaN(id)) {
-      return fail(400, { error: 'ID MUA tidak valid.' });
-    }
-
-    const data = await request.formData();
-    const portfolio_raw = data.getAll('portfolio');
-    const portfolio = portfolio_raw.map((item) => item.toString());
-
-    const { error } = await supabase
-      .from('muas')
-      .update({ portfolio })
-      .eq('id', id);
-
-    if (error) {
-      return fail(500, { error: 'Gagal memperbarui portofolio.' });
-    }
-
-    return { success: 'Portofolio berhasil diperbarui.' };
-  },
-
-  updateServices: async ({ request, params, locals: { supabase, session } }) => {
-    const id = Number(params.id);
-    if (isNaN(id)) {
-      return fail(400, { error: 'ID MUA tidak valid.' });
-    }
-
-    const data = await request.formData();
-    const services_raw = data.getAll('services');
-    const services = services_raw.map((item) => item.toString());
-    const price_raw = (data.get('price') ?? '').toString().trim();
-    const price = price_raw ? Number(price_raw) : null;
-    const main_services_raw = data.getAll('main_services');
-    const main_services = main_services_raw.map((item) => item.toString());
-    const services_list_raw = (data.get('services_list') ?? '').toString().trim();
-
-    let services_list = null;
-    try {
-      services_list = services_list_raw ? JSON.parse(services_list_raw) : null;
-    } catch {
-      return fail(400, { error: 'Format services_list tidak valid.' });
-    }
-
-    const { error } = await supabase
-      .from('muas')
-      .update({ services, price, main_services, services_list })
-      .eq('id', id);
-
-    if (error) {
-      return fail(500, { error: 'Gagal memperbarui layanan.' });
-    }
-
-    return { success: 'Layanan berhasil diperbarui.' };
+    return {
+      status: 200,
+      success: true
+    };
   }
 };

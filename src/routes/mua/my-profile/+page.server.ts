@@ -3,7 +3,7 @@ import { redirect } from '@sveltejs/kit';
 import { isAdminOwner } from '$lib/utils/admin';
 
 export async function load({ locals, url }: RequestEvent) {
-  const { supabase, session } = locals;
+  const { supabase, session, role } = locals;
 
   if (!session) {
     throw redirect(303, '/login');
@@ -11,7 +11,7 @@ export async function load({ locals, url }: RequestEvent) {
 
   let mua;
 
-  if (isAdminOwner(session)) {
+  if (role === 'admin') {
     // If admin owner, get any 1 MUA (the first one found)
     const { data, error } = await supabase.from('muas').select('id').limit(1).single();
 

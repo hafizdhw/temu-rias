@@ -39,7 +39,7 @@ export const actions = {
       errors.agree = 'Anda harus menyetujui syarat & ketentuan';
     }
 
-    const { error, data: userData } = await supabase.auth.signUp({ email, password });
+    const { error, data: userData } = await supabase.auth.signUp({ email, password});
     if (error) {
       console.log(error);
       return fail(500, {

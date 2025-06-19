@@ -13,8 +13,8 @@ create table if not exists client_profiles (
   id serial primary key,
   user_id uuid not null unique references auth.users(id) on delete cascade,
   phone text,
-  address text,
-  avatar text
+  first_name text not null,
+  last_name text not null
 );
 
 -- Table: muas
@@ -49,7 +49,7 @@ create table if not exists muas (
 create table if not exists mua_reviews (
   id serial primary key,
   mua_id integer not null references muas(id) on delete cascade,
-  user_name text not null,
+  user_id uuid not null references auth.users(id) on delete cascade,
   comment text not null,
   rating integer not null check (rating >= 1 and rating <= 5),
   created_at timestamp with time zone not null default now()

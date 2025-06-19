@@ -13,13 +13,19 @@
   import { cn } from '$lib/utils';
   import Pencil from '@lucide/svelte/icons/pencil';
   import type { Database } from '$lib/server/database/schema';
+  import type { UserRole } from '$lib/models/users';
+  import type { ActionData } from '../../../../routes/mua/[id]/$types';
 
   interface Props {
-    mua: Database['public']['Tables']['muas']['Row'];
-    editable?: boolean;
+    mua: Database['public']['Tables']['muas']['Row'] & {
+      reviewList: Database['public']['Tables']['mua_reviews']['Row'][];
+    };
+    role: UserRole;
+    isOwner?: boolean;
+    reviewForm?: ActionData;
   }
 
-  const { mua, editable = false }: Props = $props();
+  const { mua, role, isOwner = false, reviewForm }: Props = $props();
 
   // Modal visibility states (only used if editable)
   let showProfileModal = $state(false);
@@ -47,7 +53,7 @@
   <div class="mx-auto w-full max-w-7xl px-2 sm:px-4">
     {#if !mua}
       <div class={cn('py-10 text-center text-gray-500')}>
-        {#if editable}
+        {#if role === 'mua'}
           Memuat data profil MUA Anda...
         {:else}
           Memuat data MUA...
@@ -57,9 +63,11 @@
       <div class={cn('grid grid-cols-1 gap-6 lg:grid-cols-3')}>
         <div class={cn('flex flex-col gap-6 lg:col-span-2')}>
           <div class={cn('relative rounded border bg-white p-4 shadow-sm')}>
-            {#if editable}
+            {#if isOwner}
               <Button
-                class={cn('absolute top-4 right-4 h-10 w-10 p-2 rounded-md shadow-sm transition-colors duration-200 ease-in-out hover:bg-pink-700 focus:ring-2 focus:ring-pink-500 flex items-center justify-center')}
+                class={cn(
+                  'absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-md p-2 shadow-sm transition-colors duration-200 ease-in-out hover:bg-pink-700 focus:ring-2 focus:ring-pink-500'
+                )}
                 variant="default"
                 onclick={openProfileModal}
                 aria-label="Edit Profil"
@@ -72,9 +80,11 @@
           </div>
 
           <div class={cn('relative rounded border bg-white p-4 shadow-sm')}>
-            {#if editable}
+            {#if isOwner}
               <Button
-                class={cn('absolute top-4 right-4 h-10 w-10 p-2 rounded-md shadow-sm transition-colors duration-200 ease-in-out hover:bg-pink-700 focus:ring-2 focus:ring-pink-500 flex items-center justify-center')}
+                class={cn(
+                  'absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-md p-2 shadow-sm transition-colors duration-200 ease-in-out hover:bg-pink-700 focus:ring-2 focus:ring-pink-500'
+                )}
                 variant="default"
                 onclick={openAboutModal}
                 aria-label="Edit Tentang Saya"
@@ -87,9 +97,11 @@
           </div>
 
           <div class={cn('relative rounded border bg-white p-4 shadow-sm')}>
-            {#if editable}
+            {#if isOwner}
               <Button
-                class={cn('absolute top-4 right-4 h-10 w-10 p-2 rounded-md shadow-sm transition-colors duration-200 ease-in-out hover:bg-pink-700 focus:ring-2 focus:ring-pink-500 flex items-center justify-center')}
+                class={cn(
+                  'absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-md p-2 shadow-sm transition-colors duration-200 ease-in-out hover:bg-pink-700 focus:ring-2 focus:ring-pink-500'
+                )}
                 variant="default"
                 onclick={openPortfolioModal}
                 aria-label="Edit Portofolio"
@@ -104,9 +116,11 @@
 
         <div class={cn('flex flex-col gap-6')}>
           <div class={cn('relative rounded border bg-white p-4 shadow-sm')}>
-            {#if editable}
+            {#if isOwner}
               <Button
-                class={cn('absolute top-4 right-4 h-10 w-10 p-2 rounded-md shadow-sm transition-colors duration-200 ease-in-out hover:bg-pink-700 focus:ring-2 focus:ring-pink-500 flex items-center justify-center')}
+                class={cn(
+                  'absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-md p-2 shadow-sm transition-colors duration-200 ease-in-out hover:bg-pink-700 focus:ring-2 focus:ring-pink-500'
+                )}
                 variant="default"
                 onclick={openServicesModal}
                 aria-label="Edit Layanan"
@@ -118,11 +132,11 @@
             <MuaDetailServicesTable {mua} />
           </div>
 
-          <MuaDetailReviews {mua} />
+          <MuaDetailReviews {mua} canAddReview={role === 'user'} {reviewForm} />
 
           <div class={cn('rounded bg-pink-50 p-4 text-center')}>
             <div class={cn('mb-2 font-semibold text-pink-700')}>
-              {#if editable}
+              {#if role === 'mua'}
                 Tertarik dengan layanan Anda? Bagikan profil Anda ke calon klien!
               {:else}
                 Tertarik dengan layanan ini? Hubungi MUA sekarang!
@@ -171,8 +185,7 @@
                     href={mua.instagram}
                     target="_blank"
                     rel="noopener"
-                    class={cn('text-pink-700 hover:underline')}
-                    >Instagram</a
+                    class={cn('text-pink-700 hover:underline')}>Instagram</a
                   >
                 {/if}
                 {#if mua.tiktok}
@@ -180,8 +193,7 @@
                     href={mua.tiktok}
                     target="_blank"
                     rel="noopener"
-                    class={cn('text-pink-700 hover:underline')}
-                    >TikTok</a
+                    class={cn('text-pink-700 hover:underline')}>TikTok</a
                   >
                 {/if}
                 {#if mua.other_socials && Array.isArray(mua.other_socials)}
@@ -191,8 +203,7 @@
                         href={String(soc.url)}
                         target="_blank"
                         rel="noopener"
-                        class={cn('text-pink-700 hover:underline')}
-                        >{String(soc.label)}</a
+                        class={cn('text-pink-700 hover:underline')}>{String(soc.label)}</a
                       >
                     {/if}
                   {/each}
@@ -214,7 +225,7 @@
     {/if}
   </div>
 
-  {#if editable}
+  {#if isOwner}
     <!-- Profile Modal -->
     <ProfileModal
       open={showProfileModal}

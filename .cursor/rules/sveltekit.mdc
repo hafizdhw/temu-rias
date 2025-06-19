@@ -1,3 +1,8 @@
+---
+description: 
+globs: *.svelte,*.ts
+alwaysApply: false
+---
 ## AI Rule: SvelteKit
 
 This document outlines best practices and conventions for SvelteKit projects using **Svelte 5** and **TypeScript**. Follow these guidelines for maintainable, performant, and idiomatic SvelteKit code.
@@ -17,7 +22,7 @@ This document outlines best practices and conventions for SvelteKit projects usi
 ### 🛠️ Svelte & SvelteKit Usage
 
 - **Use Svelte version 5** for all components and dependencies.
-- Reference the [official Svelte v5 documentation](https://svelte.dev/docs).
+- Reference the [official Svelte v5 documentation](mdc:https:/svelte.dev/docs).
 - In runes mode, **do not use** `export let` or `$:`; use `$props()`, `$derived`, and `$effect`.
 
 #### Svelte Runes & Reactivity
@@ -204,7 +209,7 @@ This document outlines best practices and conventions for SvelteKit projects usi
 
 ### 📚 References
 
-- [Svelte 5 Runes](https://svelte-5-preview.vercel.app/docs/runes)
-- [Svelte Documentation](https://svelte.dev/docs)
-- [SvelteKit Documentation](https://kit.svelte.dev/docs)
+- [Svelte 5 Runes](mdc:https:/svelte-5-preview.vercel.app/docs/runes)
+- [Svelte Documentation](mdc:https:/svelte.dev/docs)
+- [SvelteKit Documentation](mdc:https:/kit.svelte.dev/docs)
 
