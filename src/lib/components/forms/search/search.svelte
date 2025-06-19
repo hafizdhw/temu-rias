@@ -4,10 +4,79 @@
   import { Select, SelectTrigger, SelectContent, SelectItem } from '$lib/components/ui/select';
   import { cities, services } from '$lib/constants/common';
 
-  export let keyword: string = '';
-  export let city: string | null = '';
-  export let service: string | null = '';
-  export let action: string = ''; // submit url as prop, default empty (current page)
+  let {
+    keyword,
+    city,
+    service,
+    action
+  }: { keyword: string; city: string[]; service: string[]; action?: string } = $props();
+
+  let selectedCity = $state(city);
+  let selectedService = $state(service);
+
+  // When "Semua Kota" is selected, select all cities
+  function handleCityChange(val: string[]) {
+    // If "all" is missing from val but selectedCity is exactly ["all"], uncheck all
+    if (!val.includes('all') && selectedCity.length === cities.length) {
+      selectedCity = [];
+      return;
+    }
+    if (val.includes('all')) {
+      if (selectedCity.length !== cities.length) {
+        selectedCity = [...cities, 'all'];
+      } else {
+        selectedCity = [];
+      }
+    } else {
+      selectedCity = val;
+    }
+  }
+
+  // When "Semua Layanan" is selected, select all services
+  function handleServiceChange(val: string[]) {
+    // If "all" is missing from val but selectedService is exactly ["all"], uncheck all
+    if (!val.includes('all') && selectedService.length === services.length) {
+      selectedService = [];
+      return;
+    }
+    if (val.includes('all')) {
+      if (selectedService.length !== services.length) {
+        selectedService = [...services, 'all'];
+      } else {
+        selectedService = [];
+      }
+    } else {
+      selectedService = val;
+    }
+  }
+
+  // Helper to get label for city select
+  function getCityLabel() {
+    if (selectedCity.length === 0 || (selectedCity.length === 1 && !selectedCity[0])) {
+      return 'Kota';
+    }
+    if (selectedCity.length === 1) {
+      return selectedCity[0];
+    }
+    if (selectedCity.length === cities.length + 1 && selectedCity.includes('all')) {
+      return 'Semua Kota';
+    }
+    return `${selectedCity.length} kota dipilih`;
+  }
+
+  // Helper to get label for service select
+  function getServiceLabel() {
+    if (selectedService.length === 0 || (selectedService.length === 1 && !selectedService[0])) {
+      return 'Layanan';
+    }
+    if (selectedService.length === 1) {
+      return selectedService[0];
+    }
+    if (selectedService.length === services.length + 1 && selectedService.includes('all')) {
+      return 'Semua Layanan';
+    }
+    return `${selectedService.length} layanan dipilih`;
+  }
 </script>
 
 <form
@@ -27,27 +96,37 @@
       aria-label="Cari nama atau kata kunci"
       autocomplete="off"
     />
-    <Select bind:selected={city} name="city" aria-label="Pilih kota">
+    <Select
+      bind:value={selectedCity}
+      name="city"
+      type="multiple"
+      onValueChange={(value) => handleCityChange(value)}
+    >
       <SelectTrigger
         class="w-[20%] rounded-lg border border-gray-300 bg-white p-[1rem] py-[0.5rem] text-base shadow-sm transition focus:border-pink-500 focus:ring-2 focus:ring-pink-100"
       >
-        {city ? city : 'Kota'}
+        {getCityLabel()}
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="">Semua Kota</SelectItem>
+        <SelectItem value="all">Semua Kota</SelectItem>
         {#each cities as c}
           <SelectItem value={c}>{c}</SelectItem>
         {/each}
       </SelectContent>
     </Select>
-    <Select bind:selected={service} name="service" aria-label="Pilih layanan">
+    <Select
+      bind:value={selectedService}
+      name="service"
+      type="multiple"
+      onValueChange={(value) => handleServiceChange(value)}
+    >
       <SelectTrigger
         class="w-[20%] rounded-lg border border-gray-300 bg-white p-[1rem] py-[0.5rem] text-base shadow-sm transition focus:border-pink-500 focus:ring-2 focus:ring-pink-100"
       >
-        {service ? service : 'Layanan'}
+        {getServiceLabel()}
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="">Semua Layanan</SelectItem>
+        <SelectItem value="all">Semua Layanan</SelectItem>
         {#each services as s}
           <SelectItem value={s}>{s}</SelectItem>
         {/each}

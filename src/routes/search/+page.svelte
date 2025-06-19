@@ -5,8 +5,8 @@
 
   let { data }: PageProps = $props();
   let keyword = data.keyword ?? '';
-  let city: string | null = data.city ?? '';
-  let service: string | null = data.service ?? '';
+  let city = data.city ?? [];
+  let service = data.service ?? [];
 </script>
 
 <section class="min-h-[calc(100vh-150px)] bg-gradient-to-b from-pink-50 to-white py-10">

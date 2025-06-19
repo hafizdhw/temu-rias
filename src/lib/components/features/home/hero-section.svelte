@@ -13,7 +13,7 @@
       TemuRias membantu kamu mencari dan membandingkan MUA profesional di kotamu. Cari, bandingkan,
       dan pesan layanan makeup untuk berbagai acara dengan mudah dan aman!
     </p>
-    <Search action="/search" />
+    <Search action="/search" city={[]} service={[]} keyword={''} />
   </div>
   <!-- Optional: Tambahkan ilustrasi atau gambar hero di sini jika diinginkan -->
 </main>
