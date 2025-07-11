@@ -1,4 +1,4 @@
-import { fail } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
 import type { Actions } from './$types';
 
 export const actions = {
@@ -39,9 +39,9 @@ export const actions = {
       errors.agree = 'Anda harus menyetujui syarat & ketentuan';
     }
 
-    const { error, data: userData } = await supabase.auth.signUp({ email, password});
+    const { error, data: userData } = await supabase.auth.signUp({ email, password });
     if (error) {
-      console.log(error);
+      console.error('Sign up error:', error);
       return fail(500, {
         error: 'Gagal mendaftar. Silakan coba lagi.',
         name,
@@ -59,9 +59,10 @@ export const actions = {
     }
 
     // Insert MUA profile using Supabase
+    let muaId = null;
     try {
       // Insert MUA profile (minimal fields, can be updated later)
-      const { error: muaError } = await supabase.from('muas').insert([
+      const { data: muaInsertData, error: muaError } = await supabase.from('muas').insert([
         {
           user_id: userData.user?.id,
           name,
@@ -70,7 +71,7 @@ export const actions = {
           services: [],
           portfolio: []
         }
-      ]);
+      ]).select('id').single();
 
       if (muaError) {
         return fail(500, {
@@ -80,7 +81,10 @@ export const actions = {
           email
         });
       }
+      muaId = muaInsertData.id;
+
     } catch (e) {
+      console.error('Error inserting MUA profile:', e);
       return fail(500, {
         error: 'Gagal mendaftar. Silakan coba lagi.',
         name,
@@ -88,9 +92,8 @@ export const actions = {
         email
       });
     }
-
-    return {
-      success: 'Pendaftaran berhasil! Silakan login untuk melengkapi profil Anda.'
-    };
+    if (muaId) {
+      return redirect(303, `/mua/my-profile/${muaId}`);
+    }
   }
 } satisfies Actions;
