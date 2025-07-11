@@ -82,11 +82,12 @@
       <Input
         id="ownerName"
         name="ownerName"
-        placeholder="Masukkan nama pemilik MUA Anda"
+        placeholder="Masukkan nama lengkap Anda (pemilik MUA)"
         bind:value={ownerName}
         aria-invalid={!!form?.errors?.ownerName}
         aria-describedby="ownerName-error"
         required
+        autocomplete="name"
         class="h-12 rounded-lg border border-gray-300 px-4 text-base transition focus:border-pink-500 focus:ring-2 focus:ring-pink-200"
       />
       {#if form?.errors?.ownerName}

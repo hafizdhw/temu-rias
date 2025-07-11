@@ -40,11 +40,6 @@
       {/if}
       <Logout />
     {:else}
-      <a
-        href="/mua/register"
-        class="rounded-lg px-3 py-2 font-medium text-gray-700 transition hover:bg-pink-50 hover:text-pink-600 focus:ring-2 focus:ring-pink-300 focus:outline-none"
-        >Daftar MUA</a
-      >
       <Button
         href="/login"
         variant="outline"
@@ -81,11 +76,6 @@
           as="a"
           href="/search"
           class="font-medium text-gray-700 hover:text-pink-600">Cari MUA</DropdownMenuItem
-        >
-        <DropdownMenuItem
-          as="a"
-          href="#register"
-          class="font-medium text-gray-700 hover:text-pink-600">Daftar MUA</DropdownMenuItem
         >
         {#if isLoggedIn}
           <DropdownMenuItem
